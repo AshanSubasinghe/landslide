@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LoRa Sensor Values Live</title>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    h2 { margin-bottom: 20px; }
+    .sensor-box {
+      display: inline-block;
+      width: 160px; height: 100px;
+      margin: 10px;
+      border: 2px solid #333; border-radius: 10px;
+      line-height: 100px; font-size: 20px;
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <h2>LoRa Sensor Values Live</h2>
+  <div class="sensor-box" id="soil">Soil: --</div>
+  <div class="sensor-box" id="rain">Rain: --</div>
+  <div class="sensor-box" id="strain">Strain: --</div>
+  <div class="sensor-box" id="accel">Accel: --</div>
+  <div class="sensor-box" id="water">Water: --</div>
+
+  <script>
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBMQMGZcTlmECJyV5PeYXWdqQ9XZYhYMZ4",
+      authDomain: "lora-test-f7f20.firebaseapp.com",
+      databaseURL: "https://lora-test-f7f20-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "lora-test-f7f20"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Listen to "latest"
+    const latestRef = db.ref('readings/latest');
+    latestRef.on('value', (snapshot) => {
+      const data = snapshot.val();
+      if (!data) return;
+      document.getElementById('soil').innerText   = "Soil: " + data.soil;
+      document.getElementById('rain').innerText   = "Rain: " + data.rain;
+      document.getElementById('strain').innerText = "Strain: " + data.strain;
+      document.getElementById('accel').innerText  = "Accel: " + data.accel;
+      document.getElementById('water').innerText  = "Water: " + data.water;
+    });
+  </script>
+</body>
+</html>
